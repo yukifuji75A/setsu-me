@@ -78,6 +78,11 @@ AIによって、自分専用の「取扱説明書」が生成されます。
 - メールアドレス・パスワードによるユーザー登録・ログイン
 - LINEアカウントを利用したユーザー登録・ログイン
 - アカウント情報の編集
+- パスワード再設定
+
+### プロフィール設定
+
+名前・誕生日・出身地・学歴・血液型を登録し、あとから編集できます。
 
 ### 質問への回答
 
@@ -85,9 +90,16 @@ AIによって、自分専用の「取扱説明書」が生成されます。
 
 複数の質問を通して、AIが分析するための情報を入力します。
 
+全テーマ共通の質問（共通情報）は一度回答すれば各テーマで使われ、あとから編集もできます。
+
 ### AIによる取扱説明書の生成
 
 入力された回答をもとに、AIが内容を分析・文章化し、**その人だけの取扱説明書を生成**します。
+
+### 取扱説明書の編集・再生成
+
+- AIが生成した文章は、ユーザー自身で項目ごとに編集できます。
+- 回答を見直して再生成することもできます。APIコストを抑えるため、公開前は2回まで、公開後は24時間に1回までに制限しています。
 
 ### 複数テーマ
 
@@ -110,6 +122,11 @@ AIによって、自分専用の「取扱説明書」が生成されます。
 
 生成した取扱説明書に専用URLを発行し、  
 **登録・ログインしていない相手にも共有**できます。
+
+### その他
+
+- 利用規約・プライバシーポリシー
+- スマートフォン・PCに対応したレスポンシブデザイン
 
 ---
 
@@ -156,7 +173,7 @@ Dockerを利用した開発環境を構築し、Renderへのデプロイ、Neon�
 RSpecを使用し、**モデル・リクエスト・サービス層**のテストを実装しています。
 
 - モデルテスト：5ファイル
-- リクエストテスト：8ファイル
+- リクエストテスト：12ファイル
 - サービス層テスト：3ファイル
 - LINEログインのコールバックを含むリクエストテスト
 - OpenAI APIは `instance_double` でモック化し、実際のAPIを呼び出さずにAI生成処理を検証
@@ -167,8 +184,8 @@ RSpecを使用し、**モデル・リクエスト・サービス層**のテス�
 
 | 分類 | 技術 |
 |---|---|
-| 言語 | Ruby 3.3.8 |
-| フレームワーク | Ruby on Rails 8.0.5.1 |
+| 言語 | Ruby 3.3.14 |
+| フレームワーク | Ruby on Rails 8.1.4.1 |
 | データベース | PostgreSQL |
 | フロントエンド | HTML / CSS / JavaScript / Hotwire |
 | CSSフレームワーク | Tailwind CSS |
@@ -186,32 +203,31 @@ RSpecを使用し、**モデル・リクエスト・サービス層**のテス�
 
 ### ER図
 
-[ER図を見る（Figma）](https://www.figma.com/design/2DebfeGwtHpmK59kxO7CS1/%E5%8D%92%E6%A5%AD%E5%88%B6%E4%BD%9C%EF%BC%88ER%E5%9B%B3%EF%BC%89?node-id=0-1&t=3KuyGMIv6kKVe84Z-1)
+[ER図を見る（Figma）](https://www.figma.com/design/2DebfeGwtHpmK59kxO7CS1/%E5%8D%92%E6%A5%AD%E5%88%B6%E4%BD%9C%EF%BC%88ER%E5%9B%B3%EF%BC%89?node-id=87-377&p=f&t=ExPrB3x3UzfOPzHh-0)
 
 ### 画面遷移図
 
-[画面遷移図を見る（Figma）](https://www.figma.com/design/tWgf8ljRLd07VTkzFBV2EI/%E7%84%A1%E9%A1%8C?node-id=0-1&t=bJvMrqbKqCGqYQyc-1)
+[画面遷移図を見る（Figma）](https://www.figma.com/design/tWgf8ljRLd07VTkzFBV2EI/%E5%8D%92%E6%A5%AD%E5%88%B6%E4%BD%9C%EF%BC%88%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E5%9B%B3%EF%BC%89?node-id=147-190&p=f&t=ExPrB3x3UzfOPzHh-0)
 
 ---
 
 ## 画面イメージ
 
-### 質問への回答
+| トップページ | マイページ |
+|---|---|
+| <img src="./docs/images/top.png" width="250"> | <img src="./docs/images/mypage.png" width="250"> |
 
-<img src="./docs/images/question1.png" width="400">
-<img src="./docs/images/question2.png" width="400">
+### 取扱説明書の作成
 
-### AIによる取扱説明書の生成
+| STEP1 | STEP2 | STEP3 |
+|---|---|---|
+| <img src="./docs/images/create-step1.png" width="250"> | <img src="./docs/images/create-step2.png" width="250"> | <img src="./docs/images/create-step3.png" width="250"> |
 
-<img src="./docs/images/ai-generation.png" width="400">
+### 生成・編集・共有
 
-### 生成された取扱説明書
-<img src="./docs/images/manual1.png" width="400">
-<img src="./docs/images/manual2.png" width="400">
-
-### マイページ・テーマ選択
-
-<img src="./docs/images/mypage.png" width="400">
+| 生成された取扱説明書 | 取扱説明書の編集 | 共有画面 |
+|---|---|---|
+| <img src="./docs/images/manual.png" width="250"> | <img src="./docs/images/manual-edit.png" width="250"> | <img src="./docs/images/share.png" width="250"> |
 
 ---
 
