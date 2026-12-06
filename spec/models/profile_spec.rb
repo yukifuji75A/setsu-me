@@ -47,9 +47,43 @@ RSpec.describe Profile, type: :model do
 
   describe "#age" do
     context "birthdayが設定されている場合" do
-      it "現在の年齢を計算できること" do
-        profile = build(:profile, birthday: 20.years.ago.to_date)
-        expect(profile.age).to eq(20)
+      let(:profile) { build(:profile, birthday: Date.new(2005, 12, 7)) }
+
+      it "誕生日の前日は誕生日前の年齢を返すこと" do
+        travel_to(Time.zone.local(2026, 12, 6, 23, 59)) do
+          expect(profile.age).to eq(20)
+        end
+      end
+
+      it "誕生日当日は1つ加算された年齢を返すこと" do
+        travel_to(Time.zone.local(2026, 12, 7, 0, 30)) do
+          expect(profile.age).to eq(21)
+        end
+      end
+    end
+
+    context "うるう年でない年に誕生日を迎えた場合" do
+      it "誕生日当日に正しい年齢を返すこと" do
+        profile = build(:profile, birthday: Date.new(2025, 1, 1))
+        travel_to(Time.zone.local(2026, 1, 1, 12, 0)) do
+          expect(profile.age).to eq(1)
+        end
+      end
+    end
+
+    context "2月29日生まれの場合" do
+      let(:profile) { build(:profile, birthday: Date.new(2004, 2, 29)) }
+
+      it "うるう年でない年は2月27日時点で誕生日前の年齢を返すこと" do
+        travel_to(Time.zone.local(2025, 2, 27, 12, 0)) do
+          expect(profile.age).to eq(20)
+        end
+      end
+
+      it "うるう年でない年は2月28日に1つ加算された年齢を返すこと" do
+        travel_to(Time.zone.local(2025, 2, 28, 12, 0)) do
+          expect(profile.age).to eq(21)
+        end
       end
     end
 
