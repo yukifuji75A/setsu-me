@@ -33,7 +33,11 @@ class Profile < ApplicationRecord
   # ========== メソッド ==========
   def age
     return nil unless birthday
-    ((Date.today - birthday) / 365.25).to_i
+
+    today = Date.current
+    age = today.year - birthday.year
+    age -= 1 if today < birthday + age.years
+    age
   end
 
   def zodiac_sign
